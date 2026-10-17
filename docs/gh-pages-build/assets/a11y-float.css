@@ -1,0 +1,30 @@
+/* Ajustes de posicionamento do botão flutuante de acessibilidade.
+   Objetivo: o botão nunca cobre textos, links, botões ou campos. */
+
+/* Reserva área segura no rodapé para que o botão flutuante
+   não cubra o último conteúdo quando a página está parada no fim. */
+footer {
+  padding-bottom: 88px;
+}
+
+/* Transição suave ao recolher/aparecer durante a rolagem. */
+.a11y-trigger {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* Recolhe o botão enquanto a rolagem está acontecendo, evitando
+   que ele passe por cima de controles em movimento. */
+.a11y-float-hidden .a11y-trigger {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+/* Nunca recolhe enquanto o controle está focado pelo teclado,
+   preservando o acesso por teclado. */
+.a11y-float-hidden .a11y-trigger:focus,
+.a11y-float-hidden .a11y-trigger:focus-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
