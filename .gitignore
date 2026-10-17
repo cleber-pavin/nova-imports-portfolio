@@ -1,0 +1,7 @@
+# Artefatos de build e cache — não versionar
+dist/
+.wrangler/
+node_modules/
+
+# O artefato publicável versionado fica em docs/gh-pages-build/
+# (extraído da branch gh-pages, com correções aplicadas)
